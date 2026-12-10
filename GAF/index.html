@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<meta charset="utf-8">
-<meta name="theme-color" content="#00ccaa"><!--浏览器标题栏颜色，仅对Chrome Mobile，Chrome PWA（电脑版），微信小程序和其他支持该标签的浏览器有效。-->
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0,user-scalable=no">
 <html lang="zh">
     <head>
+        <meta charset="utf-8">
+        <meta name="theme-color" content="#00ccaa"><!--浏览器标题栏颜色，仅对Chrome Mobile，Chrome PWA（电脑版），微信小程序和其他支持该标签的浏览器有效。-->
+        <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0,user-scalable=no">
         <title>GS App Frame-一款简洁的网页UI框架</title>
-        <link rel="stylesheet" href="CSS/GAF.css">
+        <link rel="stylesheet" href="../gaf.min.css">
         <style>
             #home-side{
                 color: #00ccaa;
@@ -14,24 +14,34 @@
 
             .headinfo{
                 background: #00ccaa;
+                margin-top: 56px;
+                padding: 72px 30px;
             }
 
             .headinfo h1{
                 color: #fff;
-                margin-left: 10px;
+                margin: 0 0 12px 0;
+                padding: 0;
             }
 
             .headinfo div{
                 color: #fff;
-                margin-left: 35px;
+                margin: 0;
+                padding: 0;
+            }
+
+            @media screen and (min-width: 800px){
+                .headinfo{
+                    padding: 88px 100px;
+                }
             }
 
             a.z{
-                margin: 5px;
+                margin: 6px 8px;
             }
-            
+
             .chatinfo .text{
-                display: inline-block;
+                display: inline;
             }
 
             @media (prefers-color-scheme: dark){
@@ -59,67 +69,46 @@
             }
         </style>
         <script>
-            window.onload=function(){
-                if(window.matchMedia('(prefers-color-scheme: dark)').matches){
-                    if(document.location.toString().split('#')[1]=='download'){
-                        document.getElementById('download-side').style.color='#11ffdd';
-                        document.getElementById('download-side').style.background='#d5f6f155';
-                        document.getElementById('home-side').style.color='#eee';
-                        document.getElementById('home-side').style.background='#333';
-                    }else if(document.location.toString().split('#')[1]='home'){
-                        document.getElementById('home-side').style.color='#1fd';
-                        document.getElementById('home-side').style.background='#d5f6f155';
-                        document.getElementById('download-side').style.color='#eee';
-                        document.getElementById('download-side').style.background='#333';
-                    }
+            function setSideActive(activeId, inactiveId){
+                var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var activeEl = document.getElementById(activeId);
+                var inactiveEl = document.getElementById(inactiveId);
+                if(!activeEl || !inactiveEl) return;
+                if(dark){
+                    activeEl.style.color = '#11ffdd';
+                    activeEl.style.background = '#d5f6f155';
+                    inactiveEl.style.color = '#eee';
+                    inactiveEl.style.background = 'transparent';
                 }else{
-                    if(document.location.toString().split('#')[1]=='download'){
-                        document.getElementById('download-side').style.color='#00ccaa';
-                        document.getElementById('download-side').style.background='#d5f6f1';
-                        document.getElementById('home-side').style.color='#555';
-                        document.getElementById('home-side').style.background='#f7f8f3';
-                    }else if(document.location.toString().split('#')[1]='home'){
-                        document.getElementById('home-side').style.color='#00ccaa';
-                        document.getElementById('home-side').style.background='#d5f6f1';
-                        document.getElementById('download-side').style.color='#555';
-                        document.getElementById('download-side').style.background='#f7f8f3';
-                    }
+                    activeEl.style.color = '#00ccaa';
+                    activeEl.style.background = '#d5f6f1';
+                    inactiveEl.style.color = '#555';
+                    inactiveEl.style.background = 'transparent';
+                }
+            }
+
+            window.onload=function(){
+                var hash = document.location.toString().split('#')[1];
+                if(hash === 'download'){
+                    setSideActive('download-side', 'home-side');
+                }else{
+                    setSideActive('home-side', 'download-side');
                 }
             }
 
             function justHome(){
                 window.location.href='#home';
-                if(window.matchMedia('(prefers-color-scheme: dark)').matches){
-                    document.getElementById('home-side').style.color='#1fd';
-                    document.getElementById('home-side').style.background='#d5f6f155';
-                    document.getElementById('download-side').style.color='#eee';
-                    document.getElementById('download-side').style.background='#333';
-                }else{
-                    document.getElementById('home-side').style.color='#00ccaa';
-                    document.getElementById('home-side').style.background='#d5f6f1';
-                    document.getElementById('download-side').style.color='#555';
-                    document.getElementById('download-side').style.background='#f7f8f3';
-                }
+                setSideActive('home-side', 'download-side');
             }
 
             function justDownload(){
                 window.location.href='#download';
-                if(window.matchMedia('(prefers-color-scheme: dark)').matches){
-                    document.getElementById('download-side').style.color='#1fd';
-                    document.getElementById('download-side').style.background='#d5f6f155';
-                    document.getElementById('home-side').style.color='#eee';
-                    document.getElementById('home-side').style.background='#333';
-                }else{
-                    document.getElementById('download-side').style.color='#00ccaa';
-                    document.getElementById('download-side').style.background='#d5f6f1';
-                    document.getElementById('home-side').style.color='#555';
-                    document.getElementById('home-side').style.background='#f7f8f3';
-                }
+                setSideActive('download-side', 'home-side');
             }
         </script>
     </head>
     <body class="bg">
-        <script src="GAF.js"></script>
+        <script src="../gaf.min.js"></script>
         <div id="alertground"></div><!--遮罩层-->
         <ul id="topul">
             <li><a onpointerdown="ripplet(arguments[0])" class="menu" onClick="openNav()">&#9776;</a></li>
@@ -152,24 +141,11 @@
             <br>
             <div class="alerta"><a onpointerdown="ripplet(arguments[0])" onClick="alertSideClose('alert2')">关闭</a></div>
         </div>
-        <a name="home"></a>
-        <br>
-        <br>
+        <a id="home" name="home"></a>
         <!--下面为正文内容-->
         <div onpointerdown="ripplet(arguments[0])" class="headinfo">
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
             <h1>GS App Frame</h1>
             <div>一款简洁、轻小的网页UI框架</div>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
         </div>
         <br>
         <br>
@@ -178,10 +154,9 @@
         </div>
         <p>GS App Frame是一款轻量、简洁、易用的网页UI框架。对于常规的GAF,您可以将其用于产品页面、文档和个人网站中；对于GAF for Games，您可以将其用于制作文字RPG游戏。</p>
         <br>
-        <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('https://www.zzchat.cf/GAF/Demo.html')" class="z"><strong>预览GAF V2</strong></a><a onclick="aHref('https://www.zzchat.cf/Demo.html')" onpointerdown="ripplet(arguments[0])" class="z"><strong>预览GAF V3</strong></a></p>
-        <br>
-        <p class="z"><a onclick="aHref('https://www.zzchat.cf/GAF/Game.html')" onpointerdown="ripplet(arguments[0])" class="z"><strong>预览GameUI</strong></a><a onclick="aHref('https://zzchumo.github.io/ChatApp-GUI')" onpointerdown="ripplet(arguments[0])" class="z"><strong>预览ChatUI</strong></a></p>
-        <a name="download"></a>
+        <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('Demo.html')" class="z"><strong>预览GAF V2</strong></a><a onclick="aHref('../Demo.html')" onpointerdown="ripplet(arguments[0])" class="z"><strong>预览GAF V3</strong></a></p>
+        <p class="z"><a onclick="aHref('Game.html')" onpointerdown="ripplet(arguments[0])" class="z"><strong>预览GameUI</strong></a><a onclick="aHref('https://zzchumo.github.io/ChatApp-GUI')" onpointerdown="ripplet(arguments[0])" class="z"><strong>预览ChatUI</strong></a></p>
+        <a id="download" name="download"></a>
         <br>
         <div class="side-title">
             <h2>注意事项</h2>
@@ -204,7 +179,7 @@
         <br>
         <div onpointerdown="ripplet(arguments[0])" class="chatinfo">
             <div class="nickname">&lt;link rel="</div><div class="text">stylesheet</div><div class="nickname">" href="</div><div class="text">https://zzcm.fun/gaf.min.css</div><div class="nickname">"&gt;</div><br>
-            <div class="nickname">&lt;script src="</div><div class="text">https://zzcm.fun/gaf.min.js</div><div class="nickname">"&gt;</div>{
+            <div class="nickname">&lt;script src="</div><div class="text">https://zzcm.fun/gaf.min.js</div><div class="nickname">"&gt;&lt;/script&gt;</div>
         </div>
         <br>
         <div class="side-title">
@@ -212,21 +187,20 @@
         </div>
         <p>您可以下载GS App Frame以离线调试。每个压缩包内都附带有一份Demo文件。</p>
         <br>
-        <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('https://www.zzchat.cf/GAF/GAF.zip')" class="z"><strong>下载GAF V2.30</strong></a></p>
-        <br>
-        <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('https://www.zzchat.cf/GAF/GAF-V3.zip')" class="z"><strong>下载GAF V3.11</strong></a></p>
+        <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('GAF.zip')" class="z"><strong>下载GAF V2.30</strong></a></p>
+        <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('GAF-V3.zip')" class="z"><strong>下载GAF V3.11</strong></a></p>
         <!--<br>
-        <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('https://www.zzchat.cf/GAF/GAF-V3.zip')" class="z"><strong>下载GAF-Game V1.00-Pre_Beta</strong></a></p>
+        <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('GAF-V3.zip')" class="z"><strong>下载GAF-Game V1.00-Pre_Beta</strong></a></p>
         <br>
-        <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('https://www.zzchat.cf/GAF/GAF-V3.zip')" class="z"><strong>下载GAF-CUI V2.21-1.00_Beta</strong></a></p>-->
+        <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('GAF-V3.zip')" class="z"><strong>下载GAF-CUI V2.21-1.00_Beta</strong></a></p>-->
         <!--正文结束-->
         <br>
         <br>
         <br>
+        <footer>
+            <br>
+            <p class="z">©版权所有。2017-2022 GS Team，保留一切权利。</p>
+            <br>
+        </footer>
     </body>
-    <footer>
-        <br>
-        <p class="z">©版权所有。2017-2022 GS Team，保留一切权利。</p>
-        <br>
-    </footer>
 </html>

@@ -1,0 +1,827 @@
+/* GS App Frame (GAF) V3.12 */
+body.bg {
+    font-family: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+@font-face {
+    font-family: Roboto;
+    src: url(https://fonts.gstatic.com/s/roboto/v29/KFOmCnqEu92Fr1Mu4mxK.woff2);
+}
+
+@font-face {
+    font-family: 'Material Icons';
+    font-style: normal;
+    font-weight: 400;
+    src: url(https://fonts.gstatic.com/s/materialicons/v127/flUhRq6tzZclQEJ-Vdg-IuiaDsNc.woff2) format('woff2');
+}
+
+@font-face {
+    font-family: 'Google Sans';
+    src: url(https://fonts.gstatic.com/s/googlesans/v42/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPjIUvQ.woff2);
+}
+
+p {
+    padding-left: 30px;
+    padding-right: 30px;
+    color: #444;
+    line-height: 2;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+p.a {
+    font-size: large;
+}
+
+p.b {
+    padding-left: 20px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-right: 20px;
+    color: #333;
+}
+
+p.z {
+    text-align: center;
+    font-size: small;
+    color: #888;
+    position: static;
+}
+
+h1 {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s linear;
+    color: #6cf;
+    position: relative;
+}
+
+a:hover {
+    color: #fff;
+    background-color: #aaa;
+}
+
+a.a {
+    color: #ffffff;
+}
+
+a.b {
+    color: #0090d8;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+a.c {
+    color: #555;
+    padding-left: 20px;
+    font-size: x-small;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+div.a {
+    text-align: center;
+    color: #ff3333;
+    background: #ffaaaa;
+    border: 2px solid #ff3333;
+    border-radius: 20px;
+    margin: 10px 20px;
+    padding: 15px 30px 30px;
+    box-shadow: 0px 3px 3px #00000066;
+}
+
+div.b {
+    text-align: center;
+    color: #3333ff;
+    background: #aaaaff;
+    border: 2px solid #3333ff;
+    border-radius: 20px;
+    margin: 10px 20px;
+    padding: 15px 30px 30px;
+    box-shadow: 0px 3px 3px #00000066;
+}
+
+div.c {
+    padding-left: 20px;
+    padding-right: 20px;
+    font-size: large;
+}
+
+div.d {
+    text-align: center;
+    font-size: small;
+    color: #333;
+}
+
+div.e {
+    color: #333333;
+    font-size: xx-large;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+div.f {
+    font-size: small;
+}
+
+div.h {
+    padding-left: 5px;
+}
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    z-index: 114514;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    transition: 0.5s;
+    box-shadow: 0px 3px 3px #00000000;
+    letter-spacing: 0px;
+}
+
+#topul {
+    background-color: #fff;
+}
+
+li {
+    float: left;
+    cursor: default;
+}
+
+li a, .dropbtn {
+    display: inline-block;
+    color: #333;
+    text-align: center;
+    padding: 14px 15px;
+    text-decoration: none;
+    font-size: 19px;
+}
+
+.dropbtn {
+    display: inline-block;
+}
+
+a.material-iconstop {
+    font-family: 'Material Icons';
+    display: inline-block;
+    color: #333;
+    font-size: 24px;
+    text-align: center;
+    padding: 16px 15px;
+    text-decoration: none;
+    border-radius: 50px;
+}
+
+.material-icons {
+    font-family: 'Material Icons';
+    font-weight: normal;
+    display: inline-block;
+    font-size: 21px;
+    vertical-align: middle;
+    line-height: 1;
+    text-align: center;
+}
+
+a.top {
+    display: inline-block;
+    color: #333;
+    font-size: 19px;
+    text-align: center;
+    padding: 16px 15px;
+    text-decoration: none;
+}
+
+li a:hover, .dropdown:hover, .dropbtn {
+    background-color: #fff;
+}
+
+a.material-iconstop:hover {
+    background-color: #00aa88;
+}
+
+a.menu {
+    border-radius: 50px;
+    padding-left: 20px;
+    padding-right: 20px;
+    cursor: pointer;
+}
+
+a.menu:hover {
+    color: #333;
+    background-color: #eee;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 3px 3px #00000066;
+    border-radius: 20px;
+    z-index: 114514;
+    margin-top: 0px;
+}
+
+.dropdown-content a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 15px;
+    border-radius: 20px;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+footer {
+    background: #eeeeee;
+}
+
+img {
+    border: 0;
+    border-radius: 20px;
+}
+
+a.float {
+    padding: 10px 20px;
+    color: #fff;
+    background-color: #00ccaa;
+    border: 0 solid #00ccaa;
+    border-radius: 50px;
+    box-shadow: 0px 3px 3px #00000066;
+    bottom: 30px;
+    right: 30px;
+    position: fixed;
+    transition: all 0.3s linear;
+}
+
+a.float:hover {
+    color: #f1f1f1;
+    background-color: #00aa88;
+}
+
+a.floaticon {
+    padding: 15px;
+    color: #fff;
+    background-color: #00ccaa;
+    border: 0 solid #00ccaa;
+    border-radius: 50px;
+    box-shadow: 0px 3px 3px #00000066;
+    font-size: 25px;
+    font-family: 'Material Icons';
+    z-index: 114513;
+    bottom: 85px;
+    right: 30px;
+    transition: all 0.3s linear;
+}
+
+a.zcantuse {
+    display: inline-block;
+    padding: 15px 30px;
+    color: #fff;
+    letter-spacing: 1px;
+    background-color: #aaa;
+    box-shadow: -0.23px 2px 2px #00000066;
+    border: 0 solid #aaa;
+    border-radius: 50px;
+    transition: all 0.3s linear;
+    cursor: not-allowed;
+}
+
+a.zcantuse:hover {
+    color: #fff;
+    background-color: #aaa;
+}
+
+a.z {
+    display: inline-block;
+    padding: 15px 30px;
+    color: #fff;
+    letter-spacing: 1px;
+    background-color: #00ccaa;
+    box-shadow: -0.23px 2px 2px #00000066;
+    border: 0 solid #00ccaa;
+    border-radius: 50px;
+    transition: all 0.3s linear;
+    position: static;
+    cursor: pointer;
+}
+
+a.z:hover {
+    color: #f1f1f1;
+    background-color: #00aa88;
+}
+
+#panel {
+    display: none;
+    padding: 20px;
+}
+
+.sidenav {
+    height: 100%;
+    width: 240px;
+    position: fixed;
+    z-index: 114515;
+    top: 0;
+    left: -260px;
+    background-color: #f7f8f3;
+    overflow: auto;
+    transition: 0.5s;
+    padding: 60px 5px 16px 5px;
+    box-sizing: content-box;
+    box-shadow: 0px 10px 10px #00000066;
+}
+
+.sidenav a {
+    padding: 10px 12px 10px 36px;
+    text-decoration: none;
+    font-size: 15px;
+    color: #555;
+    display: block;
+    transition: 0.3s;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+.sidenav a.sidenav1 {
+    padding: 15px 8px 15px 30px;
+    text-decoration: none;
+    font-size: 15px;
+    color: #555;
+    display: block;
+    transition: 0.3s;
+    cursor: default;
+}
+
+.sidenav a.sidenav1:hover {
+    color: #555;
+    background-color: #f7f8f3;
+}
+
+.sidenav a:hover, .offcanvas a:focus {
+    color: #0ca;
+    background: #d5f6f1;
+}
+
+.sidenav .closebtn {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 22px;
+    padding: 6px 14px;
+    margin-left: 0;
+}
+
+div.sidenavimage {
+    padding-left: 5px;
+}
+
+#alertground {
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    background: #00000066;
+    display: none;
+    z-index: 114515;
+}
+
+.gafalert {
+    position: fixed;
+    border: 0 solid;
+    border-radius: 25px;
+    margin: auto;
+    padding: 20px;
+    width: 70%;
+    max-width: 520px;
+    left: 50%;
+    top: 43%;
+    transform: translate(-50%, -50%);
+    z-index: 114516;
+    background: #d5f6f1;
+    box-shadow: 0px 3px 3px #00000066;
+}
+
+.gafalert div {
+    font-size: large;
+}
+
+.gafalert p {
+    font-size: small;
+    color: #444;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.gafalert div.alerta {
+    text-align: right;
+    font-size: small;
+    letter-spacing: 2px;
+    padding-right: 0px;
+}
+
+.gafalert a {
+    color: #00ccaa;
+    font-size: small;
+    text-align: right;
+    padding: 5px 10px;
+    border: 0 solid;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.gafalert a:hover {
+    background-color: #b3d4d0;
+    color: #00bb99;
+}
+
+#alert1, #alert2 {
+    display: none;
+    opacity: 0;
+}
+
+.side {
+    border-left: 5px solid #00ccaa;
+    text-indent: 20px;
+    margin-left: 50px;
+    margin-right: 50px;
+}
+
+.side-title {
+    border-left: 5px solid #00ccaa;
+    text-indent: 20px;
+}
+
+.side-title div {
+    letter-spacing: 1px;
+}
+
+.side-title h1, .side-title h2, .side-title h3, .side-title h4, .side-title h5 {
+    padding-left: 0px;
+}
+
+a.secret {
+    background-color: #333333;
+    color: #333333;
+}
+
+a.secret:hover {
+    background-color: #333333;
+    color: #ffffff;
+}
+
+a.secret s {
+    color: #333;
+}
+
+a.secret:hover s {
+    color: #ffffff;
+}
+
+div.chatinfo {
+    border: #555 solid 2px;
+    border-radius: 15px;
+    background: #222;
+    padding: 20px;
+    font-size: small;
+    font-family: "Roboto", monospace;
+    letter-spacing: 0;
+    line-height: 1.8;
+    overflow-x: auto;
+    word-break: break-all;
+}
+
+div.chatinfo .trip {
+    color: #6e6b5e;
+    display: inline-block;
+}
+
+div.chatinfo .nickname {
+    color: #6684e1;
+    display: inline;
+}
+
+div.chatinfo .text {
+    color: #a6a28c;
+    display: inline;
+}
+
+.sidenav::-webkit-scrollbar-track {
+    background-color: #f7f8f3;
+}
+
+.sidenav::-webkit-scrollbar {
+    width: 3px;
+}
+
+.sidenav::-webkit-scrollbar-thumb {
+    background-color: #00000033;
+    border-radius: 50px;
+}
+
+input.gaf {
+    border: 2px #00ccaa solid;
+    border-radius: 50px;
+    background: #00000000;
+    font-family: 'Google Sans', sans-serif;
+    outline: none;
+}
+
+div.gafinput {
+    position: absolute;
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-top: 5px;
+    color: #0ca;
+    letter-spacing: 1px;
+}
+
+.gaf-drop {
+    position: static;
+}
+
+.gaf-drop-content {
+    display: none;
+    position: absolute;
+    min-width: 160px;
+    box-shadow: 0px 3px 3px #00000066;
+    z-index: 114514;
+    border: solid 0px #00000000;
+    border-radius: 15px;
+}
+
+.gaf-drop-content a {
+    padding: 10px;
+    border: solid 0px #00000000;
+    border-radius: 15px;
+    display: block;
+}
+
+.gaf-drop:hover .gaf-drop-content {
+    display: block;
+}
+
+@media screen and (max-width: 800px) {
+    .gafalert {
+        width: 80%;
+    }
+
+    div.chatinfo {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .side {
+        margin-left: 30px;
+        margin-right: 30px;
+    }
+
+    input.gaf {
+        height: 45px;
+        padding-left: 20px;
+        padding-right: 20px;
+        width: 70%;
+    }
+
+    div.gafinput {
+        font-size: small;
+        left: 20%;
+    }
+}
+
+@media screen and (min-width: 800px) {
+    ul {
+        left: 250px;
+    }
+
+    p {
+        padding-left: 100px;
+        padding-right: 100px;
+    }
+
+    .side-title {
+        margin-bottom: 24px;
+    }
+
+    div.chatinfo {
+        margin-left: 100px;
+        margin-right: 100px;
+    }
+
+    .sidenav {
+        left: 0;
+        box-shadow: 0px 0px 0px #00000066;
+    }
+
+    .sidenav .closebtn {
+        display: none;
+    }
+
+    a.menu {
+        display: none;
+    }
+
+    body.bg {
+        margin-left: 250px;
+    }
+
+    .side {
+        margin-left: 100px;
+        margin-right: 100px;
+    }
+
+    input.gaf {
+        height: 40px;
+        padding-left: 20px;
+        padding-right: 20px;
+        width: 50%;
+    }
+
+    div.gafinput {
+        font-size: xx-small;
+        left: 54%;
+    }
+}
+
+@media screen and (min-width: 850px) {
+    div.gafinput { left: 52%; }
+}
+@media screen and (min-width: 900px) {
+    div.gafinput { left: 50%; }
+}
+@media screen and (min-width: 950px) {
+    div.gafinput { left: 48%; }
+}
+@media screen and (min-width: 1000px) {
+    div.gafinput { left: 46%; }
+}
+@media screen and (min-width: 1050px) {
+    div.gafinput { left: 44%; }
+}
+
+@media (prefers-color-scheme: light) {
+    div.gafinput {
+        background-color: #fff;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .bg {
+        background: #333;
+    }
+
+    a {
+        color: #44aadd;
+    }
+
+    a.secret {
+        background: #ccc;
+        color: #ccc;
+    }
+
+    a.secret:hover {
+        background: #ccc;
+        color: #333;
+    }
+
+    a.secret s {
+        color: #ccc;
+    }
+
+    a.secret:hover s {
+        color: #333;
+    }
+
+    li a {
+        color: #eee;
+    }
+
+    a.top {
+        color: #eee;
+    }
+
+    li a:hover {
+        color: #eee;
+        background: #333;
+    }
+
+    a.top:hover {
+        color: #eee;
+        background: #333;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        color: #eee;
+    }
+
+    #topul {
+        background: #333;
+    }
+
+    p {
+        color: #ccc;
+    }
+
+    p.z {
+        color: #aaa;
+    }
+
+    a.menu:hover {
+        background-color: #555;
+        color: #eee;
+    }
+
+    .side-title div {
+        color: #ccc;
+        letter-spacing: 1px;
+    }
+
+    .sidenav {
+        background: #444949;
+    }
+
+    .sidenav a {
+        background: transparent;
+        color: #eee;
+    }
+
+    .sidenav a:hover {
+        background: #d5f6f155;
+        color: #11ffdd;
+    }
+
+    .sidenav a.sidenav1,
+    .sidenav a.sidenav1:hover {
+        background: transparent;
+        color: #eee;
+    }
+
+    .gafalert {
+        background: #2f3a3a;
+        color: #eee;
+    }
+
+    .gafalert p {
+        color: #ccc;
+    }
+
+    footer {
+        background: #222;
+    }
+
+    .sidenav::-webkit-scrollbar-track {
+        background-color: #333;
+    }
+
+    .sidenav::-webkit-scrollbar {
+        width: 3px;
+    }
+
+    .sidenav::-webkit-scrollbar-thumb {
+        background-color: #aaa;
+        border-radius: 50px;
+    }
+
+    input.gaf {
+        border: 2px #00ccaa solid;
+        border-radius: 50px;
+        background: #00000000;
+        color: #aaa;
+        font-family: 'Google Sans', sans-serif;
+    }
+
+    div.gafinput {
+        background: #333;
+        position: absolute;
+        padding-left: 5px;
+        padding-right: 5px;
+        padding-top: 5px;
+        color: #0ca;
+        letter-spacing: 1px;
+    }
+}
