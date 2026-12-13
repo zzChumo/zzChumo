@@ -6,6 +6,13 @@
         <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0,user-scalable=no">
         <title>GS App Frame-一款简洁的网页UI框架</title>
         <link rel="stylesheet" href="../gaf.min.css">
+        <script src="../ripplet.js"></script>
+        <script src="../gaf.min.js"></script>
+        <script>
+            GAF.init({
+                stickyTopbar: '#topul'
+            });
+        </script>
         <style>
             #home-side{
                 color: #00ccaa;
@@ -14,7 +21,6 @@
 
             .headinfo{
                 background: #00ccaa;
-                margin-top: 56px;
                 padding: 72px 30px;
             }
 
@@ -108,14 +114,8 @@
         </script>
     </head>
     <body class="bg">
-        <script src="../gaf.min.js"></script>
-        <div id="alertground"></div><!--遮罩层-->
-        <ul id="topul">
-            <li><a onpointerdown="ripplet(arguments[0])" class="menu" onClick="openNav()">&#9776;</a></li>
-            <li><a class="top">GS App Frame</a></li><!--标题-->
-        </ul>
         <div id="mySidenav" class="sidenav">
-            <a onpointerdown="ripplet(arguments[0])" href="javascript:void(0)" class="closebtn" onClick="closeNav()">&times;</a>
+            <a onpointerdown="ripplet(arguments[0])" href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
             <div class="sidenavimage"><img src="Demo.png" alt="icon" width="40%"></div>
             <a class="sidenav1">GS App Frame</a>
             <hr>
@@ -123,23 +123,8 @@
             <a onpointerdown="ripplet(arguments[0])" onclick="justHome()" id="home-side"><div class="material-icons">home</div>&nbsp;&nbsp;首页</a>
             <a onpointerdown="ripplet(arguments[0])" onclick="justDownload()" id="download-side"><div class="material-icons">download</div>&nbsp;&nbsp;下载</a>
             <a onpointerdown="ripplet(arguments[0])" id="des-side"><div class="material-icons">description</div>&nbsp;&nbsp;文档</a>
-            <a onpointerdown="ripplet(arguments[0])" id="about-side" onclick="alertOpen('alert2')"><div class="material-icons">info</div>&nbsp;&nbsp;关于</a>
+            <a onpointerdown="ripplet(arguments[0])" id="about-side"><div class="material-icons">info</div>&nbsp;&nbsp;关于</a>
             <!--这里是侧边栏内容-->
-        </div>
-        <!--以下为弹窗1内容-->
-        <div id="alert1" class="gafalert">
-            <div>提示</div>
-            <p>但是事情还是发生了...</p>
-            <br>
-            <div class="alerta"><a onpointerdown="ripplet(arguments[0])" onClick="alertClose('alert1')">关闭</a></div>
-        </div>
-        <!--以下为弹窗2内容-->
-        <div id="alert2" class="gafalert">
-            <div>关于</div>
-            <p>该页面基于GS App Frame V3.11编写。</p>
-            <p>GS App Frame V3.11由<a onpointerdown="ripplet(arguments[0])" href="mailto:gsguo001@foxmail.com">智障初墨</a>开发，致力于给HTML初学者群体带来一个轻量级的类Material Design网页框架。</p>
-            <br>
-            <div class="alerta"><a onpointerdown="ripplet(arguments[0])" onClick="alertSideClose('alert2')">关闭</a></div>
         </div>
         <a id="home" name="home"></a>
         <!--下面为正文内容-->
@@ -179,6 +164,7 @@
         <br>
         <div onpointerdown="ripplet(arguments[0])" class="chatinfo">
             <div class="nickname">&lt;link rel="</div><div class="text">stylesheet</div><div class="nickname">" href="</div><div class="text">https://zzcm.fun/gaf.min.css</div><div class="nickname">"&gt;</div><br>
+            <div class="nickname">&lt;script src="</div><div class="text">https://zzcm.fun/ripplet.js</div><div class="nickname">"&gt;&lt;/script&gt;</div><br>
             <div class="nickname">&lt;script src="</div><div class="text">https://zzcm.fun/gaf.min.js</div><div class="nickname">"&gt;&lt;/script&gt;</div>
         </div>
         <br>
@@ -188,7 +174,7 @@
         <p>您可以下载GS App Frame以离线调试。每个压缩包内都附带有一份Demo文件。</p>
         <br>
         <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('GAF.zip')" class="z"><strong>下载GAF V2.30</strong></a></p>
-        <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('GAF-V3.zip')" class="z"><strong>下载GAF V3.11</strong></a></p>
+        <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('https://github.com/zzChumo/GAF/releases/tag/v3.12-1.00')" class="z"><strong>下载GAF 3.12-1.00</strong></a></p>
         <!--<br>
         <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('GAF-V3.zip')" class="z"><strong>下载GAF-Game V1.00-Pre_Beta</strong></a></p>
         <br>
@@ -202,5 +188,23 @@
             <p class="z">©版权所有。2017-2022 GS Team，保留一切权利。</p>
             <br>
         </footer>
+        <script>
+            GAF.topBar({
+                id: 'topul',
+                title: 'GS App Frame',
+                actions: [
+                    { type: 'menu' }
+                ]
+            });
+
+            document.getElementById('about-side').addEventListener('click', function () {
+                GAF.alert({
+                    title: '关于',
+                    html: '该页面基于GS App Frame 3.12-1.00编写。<br>' +
+                          'GS App Frame V3.12由<a href="mailto:gsguo001@foxmail.com">智障初墨</a>开发，' +
+                          '致力于给HTML初学者群体带来一个轻量级的类Material Design网页框架。'
+                });
+            });
+        </script>
     </body>
 </html>

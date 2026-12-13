@@ -1,0 +1,130 @@
+/* Demo-only component styles kept out of the library core.
+   Nothing here ships with gaf/gaf.css; V3/Demo.html links it for reference. */
+@layer gaf {
+body.bg {
+    padding-top: 54px;
+}
+
+body.bg > footer {
+    padding-bottom: 64px;
+}
+
+p.a {
+    font-size: large;}
+
+p.b {
+    padding: 5px 20px;
+    color: #333;}
+
+a.a {
+    color: #ffffff;}
+
+a.b {
+    color: #0090d8;
+    padding-left: 20px;
+    padding-right: 20px;}
+
+a.c {
+    color: #555;
+    padding-left: 20px;
+    font-size: x-small;
+    padding-top: 10px;
+    padding-bottom: 10px;}
+
+div.a {
+    text-align: center;
+    color: #ff3333;
+    background: #ffaaaa;
+    border: 2px solid #ff3333;
+    border-radius: 20px;
+    margin: 10px 20px;
+    padding: 15px 30px 30px;
+    box-shadow: 0px 3px 3px #00000066;}
+
+div.b {
+    text-align: center;
+    color: #3333ff;
+    background: #aaaaff;
+    border: 2px solid #3333ff;
+    border-radius: 20px;
+    margin: 10px 20px;
+    padding: 15px 30px 30px;
+    box-shadow: 0px 3px 3px #00000066;}
+
+div.c {
+    padding-left: 20px;
+    padding-right: 20px;
+    font-size: large;}
+
+div.d {
+    text-align: center;
+    font-size: small;
+    color: #333;}
+
+div.e {
+    text-align: center;
+    color: #333333;
+    background: #ffffff;
+    border: 0 solid #00ccaa;
+    border-radius: 50px;
+    margin: 20px;
+    padding: 15px;
+    box-shadow: 0px 3px 3px #00000066;}
+
+div.f {
+    text-align: center;
+    color: #fff;
+    background: #00ccaa;
+    border: 0 solid #00ccaa;
+    border-radius: 50px;
+    margin: 20px;
+    padding: 15px;
+    box-shadow: 0px 3px 3px #00000066;}
+
+div.h {
+    color: #000;
+    background: #fff;
+    border: 2px solid #00ccaa;
+    border-radius: 20px;
+    margin: 10px 20px;
+    padding: 15px 30px 30px;
+    box-shadow: 0px 3px 3px #00000066;}
+
+#panel {
+    padding: 50px;
+    display: none;
+    text-align: center;
+    color: #fff;
+    background: #00ccaa;
+    border: 0 solid #00ccaa;
+    border-radius: 20px;
+    margin: 20px;
+    box-shadow: 0px 3px 3px #00000066;}
+
+a.secret {
+    background-color: #333333;
+    color: #333333;}
+
+a.secret:hover {
+    background-color: #333333;
+    color: #ffffff;}
+
+a.secret s {
+    color: #333;}
+
+a.secret:hover s {
+    color: #ffffff;}
+
+@media (prefers-color-scheme: dark) {
+    a.secret {
+        background: #ccc;
+        color: #ccc;}
+    a.secret:hover {
+        background: #ccc;
+        color: #333;}
+    a.secret s {
+        color: #ccc;}
+    a.secret:hover s {
+        color: #333;}
+}
+}
