@@ -59,6 +59,12 @@
                 font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
                 line-height: 1.6;
                 white-space: pre;
+                color: #a6a28c;
+            }
+
+            .chatinfo pre.gaf-code .trip,
+            .chatinfo pre.gaf-code .nickname{
+                display: inline;
             }
 
             @media (prefers-color-scheme: dark){
@@ -180,14 +186,14 @@
         <p>插入以下代码到您工程的 <code>&lt;head&gt;</code> 部分：</p>
         <br>
         <div onpointerdown="ripplet(arguments[0])" class="chatinfo">
-            <div class="trip">&lt;!-- GAF 核心 --&gt;</div><br>
-            <div class="nickname">&lt;link rel="</div><div class="text">stylesheet</div><div class="nickname">" href="</div><div class="text">https://zzcm.fun/gaf.min.css</div><div class="nickname">"&gt;</div><br>
-            <div class="nickname">&lt;script src="</div><div class="text">https://zzcm.fun/ripplet.js</div><div class="nickname">"&gt;&lt;/script&gt;</div><br>
-            <div class="nickname">&lt;script src="</div><div class="text">https://zzcm.fun/gaf.min.js</div><div class="nickname">"&gt;&lt;/script&gt;</div><br>
-            <br>
-            <div class="trip">&lt;!-- ChatUI 扩展（可选，依赖 GAF 核心）--&gt;</div><br>
-            <div class="nickname">&lt;link rel="</div><div class="text">stylesheet</div><div class="nickname">" href="</div><div class="text">https://zzcm.fun/cui.min.css</div><div class="nickname">"&gt;</div><br>
-            <div class="nickname">&lt;script src="</div><div class="text">https://zzcm.fun/cui.min.js</div><div class="nickname">"&gt;&lt;/script&gt;</div>
+            <pre class="gaf-code"><span class="trip">&lt;!-- GAF 核心 --&gt;</span>
+<span class="nickname">&lt;link rel="</span><span class="text">stylesheet</span><span class="nickname">" href="</span><span class="text">https://zzcm.fun/gaf.min.css</span><span class="nickname">"&gt;</span>
+<span class="nickname">&lt;script src="</span><span class="text">https://zzcm.fun/ripplet.js</span><span class="nickname">"&gt;&lt;/script&gt;</span>
+<span class="nickname">&lt;script src="</span><span class="text">https://zzcm.fun/gaf.min.js</span><span class="nickname">"&gt;&lt;/script&gt;</span>
+
+<span class="trip">&lt;!-- ChatUI 扩展（可选，依赖 GAF 核心）--&gt;</span>
+<span class="nickname">&lt;link rel="</span><span class="text">stylesheet</span><span class="nickname">" href="</span><span class="text">https://zzcm.fun/cui.min.css</span><span class="nickname">"&gt;</span>
+<span class="nickname">&lt;script src="</span><span class="text">https://zzcm.fun/cui.min.js</span><span class="nickname">"&gt;&lt;/script&gt;</span></pre>
         </div>
         <br>
         <div class="side-title">
