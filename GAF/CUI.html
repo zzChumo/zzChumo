@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh">
+    <head>
+        <meta charset="utf-8">
+        <meta name="theme-color" content="#00ccaa"><!--浏览器标题栏颜色，仅对Chrome Mobile、Chrome PWA、微信小程序和其他支持该meta的浏览器有效。-->
+        <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0,user-scalable=no">
+        <link rel="icon" href="Demo.png">
+        <link rel="shortcut-icon" href="Demo.png">
+        <title>GS App Frame · ChatUI</title>
+        <link rel="stylesheet" href="../gaf.min.css">
+        <link rel="stylesheet" href="../cui.min.css">
+        <script src="../ripplet.js"></script>
+        <script src="../gaf.min.js"></script>
+        <script src="../cui.min.js"></script>
+        <script>
+            CUI.init({
+                wideMode: true
+            });
+        </script>
+    </head>
+    <body class="bg">
+        <!-- 原 HTML 顶栏写法（已保留兼容，当前改用下方 JS 声明）：
+        <ul class="top">
+            <li class="top"><a onpointerdown="ripplet(arguments[0])" class="menu material-iconstop" onclick="openNav()">menu</a></li>
+            <li class="top top-more"><a onpointerdown="ripplet(arguments[0])" class="menu material-iconstop" id="about-btn">more_vert</a></li>
+            <li class="top"><a class="top"><span>GS App Frame</span></a></li>
+        </ul>
+        -->
+        <div id="mySidenav" class="sidenav">
+            <a onpointerdown="ripplet(arguments[0])" class="closebtn" onclick="closeNav()">&times;</a>
+            <div class="sidenavimage"><img src="Demo.png" alt="icon" width="40%"></div>
+            <a class="sidenav1">GS App Frame</a>
+            <hr>
+            <br>
+            <a onpointerdown="ripplet(arguments[0])" href="index.html"><div class="material-icons">home</div>&nbsp;&nbsp;首页</a>
+            <a onpointerdown="ripplet(arguments[0])" id="about-side"><div class="material-icons">info</div>&nbsp;&nbsp;关于</a>
+            <!--这里是侧边栏内容-->
+        </div>
+        <!-- 原 HTML 底栏写法（已保留兼容，当前改用下方 JS 声明）：
+        <ul class="bottom">
+            <li class="bottom">
+                <a onpointerdown="ripplet(arguments[0])" onclick="message()" class="material-iconstop" id="message-icon">
+                    question_answer
+                </a>
+                <a onclick="people()" onpointerdown="ripplet(arguments[0])" id="people-icon" class="material-iconstop">
+                    account_circle
+                </a>
+                <a class="material-iconstop" onpointerdown="ripplet(arguments[0])" onclick="settings()" id="settings-icon">
+                    settings
+                </a>
+            </li>
+        </ul>
+        -->
+        <a onpointerdown="ripplet(arguments[0])" class="float" id="add-icon">add</a>
+        <article id="message">
+            <p class="z">消息</p>
+        </article>
+        <article id="people">
+            <div class="head">
+                <h1>联系人</h1>
+                <br>
+            </div>
+            <p class="z">暂无联系人</p>
+            <br><br><br><br><br><br><br>
+        </article>
+        <article id="settings">
+            <div class="head">
+                <h1>关于</h1>
+                <br>
+            </div>
+            <a onpointerdown="ripplet(arguments[0])" class="setting-a">
+                <div>GAF-CUI版本</div>
+                3.12-1.00_release
+            </a>
+            <a onpointerdown="ripplet(arguments[0])" class="setting-a">
+                <div>开发者</div>
+                zzChumo
+            </a>
+        </article>
+        <script>
+            function showAbout() {
+                GAF.alert({
+                    title: '关于',
+                    text: 'GS App Frame（GAF）是一款轻量、简洁的网页 UI 框架。本页为其 ChatUI 组件演示。'
+                });
+            }
+
+            function showTip() {
+                GAF.alert({ title: '提示', text: '这是一个 GAF Alert 弹窗示例。' });
+            }
+
+            GAF.topBar({
+                title: 'GS App Frame',
+                actions: [
+                    { type: 'menu' },
+                    { id: 'about-btn', icon: 'more_vert', liClassName: 'top-more', onClick: showAbout }
+                ]
+            });
+
+            GAF.bottomBar([
+                { id: 'message-icon', icon: 'question_answer', onClick: message },
+                { id: 'people-icon', icon: 'account_circle', onClick: people },
+                { id: 'settings-icon', icon: 'settings', onClick: settings }
+            ]);
+
+            function syncWideFirstBottomItem() {
+                GAF.setBottomItemHidden('li.bottom > a:first-child', CUI.isWideActive());
+            }
+
+            syncWideFirstBottomItem();
+            window.addEventListener('cui:viewportchange', syncWideFirstBottomItem);
+
+            document.getElementById('about-side').addEventListener('click', showAbout);
+            document.getElementById('add-icon').addEventListener('click', showTip);
+        </script>
+    </body>
+</html>

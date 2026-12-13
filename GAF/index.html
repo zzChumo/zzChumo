@@ -46,8 +46,19 @@
                 margin: 6px 8px;
             }
 
+            .chatinfo{
+                overflow-x: auto;
+            }
+
             .chatinfo .text{
                 display: inline;
+            }
+
+            .chatinfo pre.gaf-code{
+                margin: 0;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                line-height: 1.6;
+                white-space: pre;
             }
 
             @media (prefers-color-scheme: dark){
@@ -75,41 +86,46 @@
             }
         </style>
         <script>
-            function setSideActive(activeId, inactiveId){
+            function setSideActive(activeId){
                 var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                var activeEl = document.getElementById(activeId);
-                var inactiveEl = document.getElementById(inactiveId);
-                if(!activeEl || !inactiveEl) return;
-                if(dark){
-                    activeEl.style.color = '#11ffdd';
-                    activeEl.style.background = '#d5f6f155';
-                    inactiveEl.style.color = '#eee';
-                    inactiveEl.style.background = 'transparent';
-                }else{
-                    activeEl.style.color = '#00ccaa';
-                    activeEl.style.background = '#d5f6f1';
-                    inactiveEl.style.color = '#555';
-                    inactiveEl.style.background = 'transparent';
+                var ids = ['home-side', 'download-side', 'des-side'];
+                for(var i = 0; i < ids.length; i++){
+                    var el = document.getElementById(ids[i]);
+                    if(!el) continue;
+                    if(ids[i] === activeId){
+                        el.style.color = dark ? '#11ffdd' : '#00ccaa';
+                        el.style.background = dark ? '#d5f6f155' : '#d5f6f1';
+                    }else{
+                        el.style.color = dark ? '#eee' : '#555';
+                        el.style.background = 'transparent';
+                    }
                 }
             }
 
             window.onload=function(){
                 var hash = document.location.toString().split('#')[1];
                 if(hash === 'download'){
-                    setSideActive('download-side', 'home-side');
+                    setSideActive('download-side');
+                }else if(hash === 'docs'){
+                    setSideActive('des-side');
                 }else{
-                    setSideActive('home-side', 'download-side');
+                    setSideActive('home-side');
                 }
             }
 
             function justHome(){
                 window.location.href='#home';
-                setSideActive('home-side', 'download-side');
+                setSideActive('home-side');
+            }
+
+            function justDocs(){
+                window.location.href='#docs';
+                setSideActive('des-side');
             }
 
             function justDownload(){
                 window.location.href='#download';
-                setSideActive('download-side', 'home-side');
+                setSideActive('download-side');
             }
         </script>
     </head>
@@ -122,7 +138,7 @@
             <br>
             <a onpointerdown="ripplet(arguments[0])" onclick="justHome()" id="home-side"><div class="material-icons">home</div>&nbsp;&nbsp;首页</a>
             <a onpointerdown="ripplet(arguments[0])" onclick="justDownload()" id="download-side"><div class="material-icons">download</div>&nbsp;&nbsp;下载</a>
-            <a onpointerdown="ripplet(arguments[0])" id="des-side"><div class="material-icons">description</div>&nbsp;&nbsp;文档</a>
+            <a onpointerdown="ripplet(arguments[0])" onclick="justDocs()" id="des-side"><div class="material-icons">description</div>&nbsp;&nbsp;文档</a>
             <a onpointerdown="ripplet(arguments[0])" id="about-side"><div class="material-icons">info</div>&nbsp;&nbsp;关于</a>
             <!--这里是侧边栏内容-->
         </div>
@@ -137,41 +153,84 @@
         <div class="side-title">
             <h2>什么是GS App Frame</h2>
         </div>
-        <p>GS App Frame是一款轻量、简洁、易用的网页UI框架。对于常规的GAF,您可以将其用于产品页面、文档和个人网站中；对于GAF for Games，您可以将其用于制作文字RPG游戏。</p>
+        <p>GS App Frame 是一款轻量、简洁、易用的网页 UI 框架。自 V3.12（3.12-1.00）起，框架拆分为独立的 <strong>GAF 核心</strong>（<code>gaf.min.css</code> / <code>gaf.min.js</code>）与可选的 <strong>ChatUI（CUI）扩展</strong>（<code>cui.min.css</code> / <code>cui.min.js</code>），支持通过 JavaScript 声明顶栏、底栏、多实例遮罩层与弹窗，同时保留静态 HTML 写法兼容。</p>
         <br>
         <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('Demo.html')" class="z"><strong>预览GAF V2</strong></a><a onclick="aHref('../Demo.html')" onpointerdown="ripplet(arguments[0])" class="z"><strong>预览GAF V3</strong></a></p>
-        <p class="z"><a onclick="aHref('Game.html')" onpointerdown="ripplet(arguments[0])" class="z"><strong>预览GameUI</strong></a><a onclick="aHref('https://zzchumo.github.io/ChatApp-GUI')" onpointerdown="ripplet(arguments[0])" class="z"><strong>预览ChatUI</strong></a></p>
-        <a id="download" name="download"></a>
+        <p class="z"><a onclick="aHref('Game.html')" onpointerdown="ripplet(arguments[0])" class="z"><strong>预览GameUI</strong></a><a onclick="aHref('CUI.html')" onpointerdown="ripplet(arguments[0])" class="z"><strong>预览ChatUI</strong></a></p>
         <br>
         <div class="side-title">
             <h2>注意事项</h2>
         </div>
         <p>
-            - 您需要在页面上注明该框架的官网和作者（作为本家的GS Team除外）。<br>
-            <br>- 如果您需要更加完善的体验，我们建议您使用Bootstrap之类的老牌框架。<br>
-            <br>- 我们不建议您将该框架用于屏幕过小的设备。
+            - GS App Frame V3.12 采用 WTFPL v2 协议开源；建议在页面中保留框架与作者说明。<br>
+            <br>- 如果您需要更加完善的复杂组件生态，我们建议您使用 Bootstrap 之类的大型框架。<br>
+            <br>- ChatUI 原生适配移动端单栏，并可在 <code>&gt;= 680px</code> 视口通过 <code>CUI.init({ wideMode: true })</code> 启用桌面双栏布局；GAF 核心同样支持 <code>pinnedNav: true</code> 固定侧边栏。
         </p>
+        <a id="docs" name="docs"></a>
         <br>
         <div class="side-title">
             <h2>引用GAF</h2>
         </div>
-        <p>我们提供了2种引用GS App Frame的方法。</p>
+        <p>我们提供了 2 种引用 GS App Frame 的方法，支持仅引入 GAF 核心或按需叠加 ChatUI。</p>
         <br>
         <div class="side-title">
             <h3>Cloudflare CDN</h3>
         </div>
-        <p>插入以下代码到您工程的body部分：</p>
+        <p>插入以下代码到您工程的 <code>&lt;head&gt;</code> 部分：</p>
         <br>
         <div onpointerdown="ripplet(arguments[0])" class="chatinfo">
+            <div class="trip">&lt;!-- GAF 核心 --&gt;</div><br>
             <div class="nickname">&lt;link rel="</div><div class="text">stylesheet</div><div class="nickname">" href="</div><div class="text">https://zzcm.fun/gaf.min.css</div><div class="nickname">"&gt;</div><br>
             <div class="nickname">&lt;script src="</div><div class="text">https://zzcm.fun/ripplet.js</div><div class="nickname">"&gt;&lt;/script&gt;</div><br>
-            <div class="nickname">&lt;script src="</div><div class="text">https://zzcm.fun/gaf.min.js</div><div class="nickname">"&gt;&lt;/script&gt;</div>
+            <div class="nickname">&lt;script src="</div><div class="text">https://zzcm.fun/gaf.min.js</div><div class="nickname">"&gt;&lt;/script&gt;</div><br>
+            <br>
+            <div class="trip">&lt;!-- ChatUI 扩展（可选，依赖 GAF 核心）--&gt;</div><br>
+            <div class="nickname">&lt;link rel="</div><div class="text">stylesheet</div><div class="nickname">" href="</div><div class="text">https://zzcm.fun/cui.min.css</div><div class="nickname">"&gt;</div><br>
+            <div class="nickname">&lt;script src="</div><div class="text">https://zzcm.fun/cui.min.js</div><div class="nickname">"&gt;&lt;/script&gt;</div>
         </div>
+        <br>
+        <div class="side-title">
+            <h3>JavaScript 声明组件（3.12+）</h3>
+        </div>
+        <p>无需手写重复的顶栏、底栏、遮罩与弹窗 HTML，可在脚本中直接声明并动态控制显示状态：</p>
+        <br>
+        <div onpointerdown="ripplet(arguments[0])" class="chatinfo">
+            <pre class="gaf-code"><span class="trip">// 1. 初始化核心选项（固定侧边栏 / 吸顶顶栏）</span>
+<span class="nickname">GAF.init</span>(<span class="text">{ pinnedNav: true, stickyTopbar: '#topul' }</span>);
+
+<span class="trip">// 2. 声明顶栏（侧边栏菜单按钮也作为可选项按需配置）</span>
+<span class="nickname">GAF.topBar</span>(<span class="text">{
+    id: 'topul',
+    title: 'GS App Frame',
+    actions: [
+        { type: 'menu' },
+        { icon: 'more_vert', liClassName: 'top-more', onClick: showAbout }
+    ]
+}</span>);
+
+<span class="trip">// 3. 声明底栏，并可随时隐藏 / 显示任意底栏项</span>
+<span class="nickname">GAF.bottomBar</span>(<span class="text">[
+    { id: 'message-icon', icon: 'question_answer', onClick: message },
+    { id: 'people-icon', icon: 'account_circle', onClick: people },
+    { id: 'settings-icon', icon: 'settings', onClick: settings }
+]</span>);
+<span class="nickname">GAF.hideBottomItem</span>(<span class="text">'#message-icon'</span>);
+<span class="nickname">GAF.showBottomItem</span>(<span class="text">'#message-icon'</span>);
+
+<span class="trip">// 4. 独立多实例遮罩与动态弹窗</span>
+<span class="nickname">var mask = GAF.backdrop</span>(<span class="text">{ open: false, onClick: fn }</span>);
+<span class="nickname">GAF.alert</span>(<span class="text">{ title: '提示', html: '操作已完成', buttons: [{ text: '关闭' }] }</span>);
+
+<span class="trip">// 5. ChatUI 宽屏开关与视口变化事件（&gt;= 680px）</span>
+<span class="nickname">CUI.init</span>(<span class="text">{ wideMode: true }</span>);
+<span class="nickname">window.addEventListener</span>(<span class="text">'cui:viewportchange', fn</span>);</pre>
+        </div>
+        <a id="download" name="download"></a>
         <br>
         <div class="side-title">
             <h3>下载</h3>
         </div>
-        <p>您可以下载GS App Frame以离线调试。每个压缩包内都附带有一份Demo文件。</p>
+        <p>您可以下载打包后的 <code>gaf.min.js</code>、<code>gaf.min.css</code>、<code>cui.min.js</code>、<code>cui.min.css</code> 压缩构建产物或离线包以本地部署调试。</p>
         <br>
         <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('GAF.zip')" class="z"><strong>下载GAF V2.30</strong></a></p>
         <p class="z"><a onpointerdown="ripplet(arguments[0])" onclick="aHref('https://github.com/zzChumo/GAF/releases/tag/v3.12-1.00')" class="z"><strong>下载GAF 3.12-1.00</strong></a></p>
