@@ -13,6 +13,8 @@ A web front-end developer but very good at writing shit mountains.
 I can do anything with AI agents and blog posts. Just like maintaining ASP.NET projects from 20 years ago for my company.
 
 Projects completed before June 2024 are all embarrassing moments from my student days.
+
+---
   
 [![GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=zzChumo&show_icons=true&theme=dark#gh-dark-mode-only)](https://github.com/anuraghazra/github-readme-stats#gh-dark-mode-only)
 [![GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=zzChumo&show_icons=true&theme=default#gh-light-mode-only)](https://github.com/anuraghazra/github-readme-stats#gh-light-mode-only)
